@@ -1,4 +1,4 @@
-# Carta 0X · Rock en español — *Lado A*
+# Carta Rock en español — *Lado A*
 
 ## 1. Mi carta en una frase
 
