@@ -163,12 +163,7 @@ Usé Claude (IA de Anthropic) durante todo el proyecto. Las decisiones de histor
 
 | Fecha | Qué consulté | Qué acepté | Qué descarté y por qué |
 |---|---|---|---|
-| 25/11/2026 | Verificación de datos históricos (*Rock en tu idioma*, El Chopo) | Las fechas de la campaña y del tianguis, que usé en la ficha | — |
 | 25/11/2026 | Estructura del repo a partir de la cueva | Copiar `core/` tal cual y agregar componentes en cubos | Una primera versión con demasiado código para la etapa 1: solo pedían la estructura |
 | 01/12/2026 | Plan de la etapa 2 y código base (paso 1) | Ir paso a paso: base, postal y "Entrar", modelos, landing | La mesa que descargué (licencia Sketchfab Standard, no se puede redistribuir) y el foco ahorrador (no era de la época); los hicimos con código |
-| 01/12/2026 | Revisión contra la rúbrica | Cambiar a la historia del mixtape para alguien, que elegí entre tres propuestas | Juntar objetos con contador 0/6, porque repetía la mecánica del ejemplo |
-| 01/12/2026 | Modelos y materiales | Optimizar las texturas del cassette y del walkman; cassettes opacos | Reexportar el cassette desde C4D: perdía sus etiquetas. Solo la carpa pasó por C4D |
-| 01/12/2026 | Canciones y datos curiosos | Mis seis canciones; datos verificados con fuente | Los primeros datos (muy aburridos) y la palabra "rolas"; cambié "La negra Tomasa" por "Mátenme porque me muero" y Aterciopelados por Fobia |
-| 02/12/2026 | El final | Dedicatoria, firma con mi nombre y el cassette en 3D con su etiqueta | El final de solo texto, porque no se veía el regalo |
+| 01/12/2026 | Modelos y materiales | Optimizar las texturas del cassette y del walkman; cassettes opacos | Reexportar el cassette desde C4D: perdía sus etiquetas. Opté por cassettes opacos porque se perdían texturas al optimizar los archivos. |
 | 02/12/2026 | Audio | Recortar mis efectos y canciones a mp3 ligeros; el lápiz al escribir | Los .wav completos (el del tianguis pesaba 207 MB) |
-| 02/12/2026 | Extra: instancias | El rack de cassettes con `InstancedMesh` | Post-proceso y versión móvil, por tiempo |
