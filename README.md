@@ -129,27 +129,6 @@ Dibujado a mano. Imágenes en [`/storyboard`](./storyboard): un archivo por cuad
 
 ---
 
-## 7. Repositorio
-
-Sigue la estructura de **La cueva (S13)**. `core/` está copiado tal cual.
-
-### Cómo correrlo
-
-```bash
-npm install
-npm run dev
-```
-
-Abre `localhost:5173`. Con `?gpu=0` en la URL se simula el equipo más lento.
-
-### Dónde vive cada cosa
-
-- `src/main.js`: el orden del arranque.
-- `src/config/`: `assets.js` (modelos, audio y las 6 canciones con sus datos) y `calidad.js` (perillas por equipo).
-- `src/core/`: lo de la cueva, más `Modelos.js` (los .glb) y `Audio.js` (sonido y mute).
-- `src/views/`: `PantallaCarga.js` (telón), `Postal.js` (carta y "Entrar"), `Chopo.js` (cámara e interacción), `Landing.js` (la J-card y el final en HTML).
-- `src/components/`: `Puesto.js`, `Rack.js`, `Cassettes.js`, `Walkman.js` y `Regalo.js`.
-
 ### Extra: instancias
 
 El rack del fondo tiene cientos de cajitas de cassette dibujadas en **una sola llamada** con `InstancedMesh` (`components/Rack.js`): todas comparten geometría y material, y cada una solo guarda su posición y su color. Cuántas se dibujan depende del equipo (`rack` en `config/calidad.js`): 300 en el más lento, 1000 en uno rápido.
