@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Special+Elite&display=swap');
+
+/* Sistema visual — de dónde sale cada valor, en el README */
+:root {
+  color-scheme: dark;
+  --noche: #141016;       /* noche de hoyo fonqui */
+  --fotocopia: #EDE6D3;   /* papel de fanzine fotocopiado */
+  --rosa: #E4007C;        /* lona rosa mexicano */
+  --azul: #1F4FA8;        /* lona azul del tianguis */
+  --cinta: #6B3A21;       /* cinta magnética */
+
+  --f-rotulo: 'Bungee', sans-serif;          /* títulos: rótulo de puesto */
+  --f-mano: 'Permanent Marker', cursive;     /* etiquetas de cassette a mano */
+  --f-fanzine: 'Special Elite', monospace;   /* texto: máquina de escribir de fanzine */
+}
+
+html, body {
+  margin: 0;
+  background: var(--noche);
+  color: var(--fotocopia);
+  font: 400 16px/1.5 var(--f-fanzine);
+}
+
+body.bloqueado { overflow: hidden; }
+
+canvas.mundo { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+
+/* telón (de la cueva, con la paleta de la carta) */
+.telon { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; background: var(--noche); transition: opacity 1.4s ease; }
+.telon.fuera { opacity: 0; pointer-events: none; }
+.telon p { margin: 0; font-family: var(--f-mano); font-size: 1.4rem; letter-spacing: .06em; }
+.telon span { color: var(--rosa); font-variant-numeric: tabular-nums; }
+
+/* --- postal: la carta vertical al centro --- */
+.postal { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none; visibility: hidden; }
+.postal__marco {
+  width: min(340px, 64vw, 50vh);
+  aspect-ratio: 2 / 3;
+  box-sizing: border-box;
+  border: 6px solid var(--fotocopia);
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 30px 80px rgba(0,0,0,.6);
+}
+.postal__capitulo { position: absolute; top: 6vh; margin: 0; font-family: var(--f-rotulo); font-size: .9rem; letter-spacing: .1em; }
+.postal__entrar {
+  position: absolute; bottom: 6vh; pointer-events: auto; cursor: pointer;
+  padding: .6rem 2.2rem; border: 0;
+  font-family: var(--f-rotulo); font-size: 1.1rem; letter-spacing: .06em;
+  background: var(--rosa); color: var(--fotocopia);
+  transition: transform .2s;
+}
+.postal__entrar:hover { transform: scale(1.05); }
+
+/* --- botón para volver a la carta (aparece adentro) --- */
+.volver {
+  position: fixed; top: 1rem; right: 1rem; z-index: 6;
+  width: 2.6rem; height: 2.6rem; cursor: pointer;
+  background: var(--noche); color: var(--fotocopia);
+  border: 2px solid var(--fotocopia); font-size: 1.1rem;
+  visibility: hidden; opacity: 0;
+}
+
+/* --- botón de silencio: siempre visible --- */
+.mute {
+  position: fixed; top: 1rem; right: 4.2rem; z-index: 6;
+  width: 2.6rem; height: 2.6rem; cursor: pointer;
+  background: var(--noche); color: var(--fotocopia);
+  border: 2px solid var(--fotocopia); font-size: 1.1rem;
+}
+.mute.apagado { color: var(--rosa); border-color: var(--rosa); text-decoration: line-through; }
+.mute:hover, .volver:hover { background: var(--fotocopia); color: var(--noche); }
+
+/* --- landing: la J-card del mixtape ---
+   jerarquía: 1) "Lado A"  2) para quién es  3) la historia  4) las canciones grabadas  5) los datos */
+.landing {
+  position: fixed; inset: 0; z-index: 2;
+  pointer-events: none;            /* deja pasar los clics al canvas… */
+  visibility: hidden; opacity: 0;
+}
+.jcard {
+  pointer-events: auto;            /* …menos en la J-card */
+  position: absolute; top: 50%; left: clamp(1.5rem, 5vw, 5rem);
+  translate: 0 -50%;
+  width: min(25rem, 40vw);
+  max-height: calc(100vh - 4rem); overflow-y: auto;
+  box-sizing: border-box;
+  padding: 2rem 2rem 1.5rem;
+  background: var(--fotocopia); color: var(--noche);
+  box-shadow: 0 1.5rem 3rem rgba(0,0,0,.55);
+  /* el doblez de la J-card */
+  background-image: linear-gradient(90deg, transparent 0 1.6rem, rgba(20,16,22,.12) 1.6rem 1.7rem, transparent 1.7rem);
+  padding-left: 2.6rem;
+}
+.jcard__antetitulo { margin: 0; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--cinta); }
+.jcard__titulo { margin: .2rem 0 .4rem; font: 400 clamp(2.8rem, 5vw, 4rem)/1 var(--f-rotulo); color: var(--rosa); }
+.jcard__para { display: flex; align-items: baseline; gap: .5rem; margin-bottom: 1rem; font-size: .95rem; }
+.jcard__para input {
+  flex: 1; min-width: 0; padding: 0 0 .1rem;
+  font: 400 1.4rem var(--f-mano); color: var(--azul);
+  background: none; border: 0; border-bottom: 2px solid var(--noche); outline: none;
+}
+.jcard__para input::placeholder { color: rgba(31,79,168,.4); }
+.jcard__intro { margin: 0 0 1.2rem; font-size: .95rem; line-height: 1.6; max-width: 38ch; }
+
+.jcard__lista { margin: 0; padding: 0; list-style: none; counter-reset: pista; border-top: 2px solid var(--noche); }
+.linea {
+  counter-increment: pista;
+  position: relative; min-height: 2.2rem; padding: .45rem 0 .45rem 2rem;
+  border-bottom: 1px dashed rgba(20,16,22,.35);
+}
+.linea::before { content: counter(pista); position: absolute; left: .3rem; top: .45rem; font: 400 1.1rem var(--f-rotulo); color: rgba(20,16,22,.3); }
+.linea.grabada::before { color: var(--rosa); }
+.linea__cancion { display: block; font: 400 1.35rem/1.2 var(--f-mano); color: var(--azul); }
+.linea__banda { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cinta); }
+.linea__dato { margin: .3rem 0 0; font-size: .8rem; line-height: 1.45; color: rgba(20,16,22,.8); }
+
+.jcard__pie { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1rem; font-size: .8rem; }
+.jcard__estado { color: var(--rosa); }
+.jcard__cerrar, .dedicatoria__otra {
+  font: 400 .85rem var(--f-rotulo); padding: .5rem 1rem; cursor: pointer;
+  background: var(--noche); color: var(--fotocopia); border: 0;
+  transition: background .2s, transform .2s;
+}
+.jcard__cerrar:hover:not(:disabled), .dedicatoria__otra:hover { background: var(--rosa); transform: translateY(-2px); }
+.jcard__cerrar:disabled { opacity: .3; cursor: default; }
+.jcard__ayuda { margin: .9rem 0 0; font-size: .7rem; color: rgba(20,16,22,.55); }
+
+/* la etiqueta que sigue al cassette bajo el mouse */
+.etiqueta {
+  position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none;
+  display: grid; grid-template-columns: auto 1fr; column-gap: .55rem; align-items: center;
+  padding: .45rem .8rem .5rem .55rem;
+  background: var(--fotocopia); color: var(--noche);
+  box-shadow: 0 .4rem 1rem rgba(0,0,0,.45);
+  opacity: 0; transition: opacity .15s;
+  white-space: nowrap;
+}
+.etiqueta.visible { opacity: 1; }
+.etiqueta::after {   /* el piquito que apunta al cassette */
+  content: ''; position: absolute; left: 50%; bottom: -6px; translate: -50% 0;
+  border: 6px solid transparent; border-bottom: 0; border-top-color: var(--fotocopia);
+}
+.etiqueta__num { grid-row: span 2; font: 400 1.4rem/1 var(--f-rotulo); color: var(--rosa); }
+.etiqueta__cancion { font: 400 1.15rem/1.1 var(--f-mano); color: var(--azul); }
+.etiqueta__banda { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--cinta); }
+
+/* --- el final --- */
+/* un velo que oscurece la escena para que el cassette y el texto sean lo único que importe */
+.velo {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 35% 50%, rgba(20,16,22,.15), rgba(20,16,22,.85) 70%);
+  visibility: hidden; opacity: 0;
+}
+
+/* parte 1: escribir la dedicatoria (a la derecha; el cassette va a la izquierda) */
+.regalo, .final {
+  pointer-events: auto;
+  position: absolute; top: 50%; right: clamp(1.5rem, 7vw, 7rem); translate: 0 -50%;
+  width: min(26rem, 40vw);
+  visibility: hidden; opacity: 0;
+}
+.regalo {
+  padding: 2rem; box-sizing: border-box;
+  background: var(--fotocopia); color: var(--noche);
+  box-shadow: 0 1.5rem 3rem rgba(0,0,0,.55);
+}
+.regalo__antetitulo, .final__antetitulo { margin: 0 0 .4rem; font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; }
+.regalo__antetitulo { color: var(--cinta); }
+.regalo__titulo { margin: 0 0 1rem; font: 400 1.6rem/1.15 var(--f-rotulo); color: var(--rosa); }
+.regalo__para { color: var(--azul); font-family: var(--f-mano); }
+.regalo__campo {
+  width: 100%; box-sizing: border-box; resize: none; padding: .6rem 0;
+  font: 400 1.35rem/1.5 var(--f-mano); color: var(--azul);
+  background: repeating-linear-gradient(transparent 0 calc(2rem - 1px), rgba(20,16,22,.25) calc(2rem - 1px) 2rem);
+  line-height: 2rem; border: 0; outline: none;
+}
+.regalo__campo::placeholder { color: rgba(31,79,168,.4); }
+.regalo__firma { display: flex; align-items: baseline; gap: .6rem; margin-top: .8rem; font-size: .95rem; }
+.regalo__firma input {
+  flex: 1; min-width: 0; padding: 0 0 .1rem;
+  font: 400 1.4rem var(--f-mano); color: var(--rosa);
+  background: none; border: 0; border-bottom: 2px solid var(--noche); outline: none;
+}
+.regalo__firma input::placeholder { color: rgba(228,0,124,.35); }
+.regalo__pie { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; font-size: .8rem; color: var(--cinta); }
+.regalo__boton, .final__otra {
+  font: 400 .9rem var(--f-rotulo); padding: .6rem 1.1rem; cursor: pointer;
+  background: var(--rosa); color: var(--fotocopia); border: 0;
+  transition: transform .2s, background .2s;
+}
+.regalo__boton:hover, .final__otra:hover { transform: translateY(-2px); background: var(--noche); }
+
+/* parte 2: el interior de la cajita, sobre el velo oscuro */
+.final { color: var(--fotocopia); }
+.final__antetitulo { color: var(--rosa); }
+.final__para { margin: 0 0 .8rem; font: 400 clamp(2.2rem, 4vw, 3.2rem)/1 var(--f-rotulo); }
+.final__texto {
+  margin: 0 0 1.4rem; padding: 1rem 1.2rem;
+  font: 400 1.4rem/1.45 var(--f-mano); color: var(--azul);
+  background: var(--fotocopia); rotate: -1deg;
+  box-shadow: 0 1rem 2rem rgba(0,0,0,.4);
+}
+.final__lista { margin: 0 0 1.4rem; padding-left: 1.4rem; font-size: .85rem; line-height: 1.7; color: rgba(237,230,211,.85); }
+.final__lista span { font-family: var(--f-mano); font-size: 1.05rem; color: var(--fotocopia); }
+
+@media (prefers-reduced-motion: reduce) {
+  .telon { transition: none; }
+}
