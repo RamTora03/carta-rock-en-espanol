@@ -12,6 +12,16 @@ export class Audio {
     this.cancion = null;   // la que está sonando en el walkman
     this.fondo = null;     // el murmullo del tianguis
     this.silencio = false;
+    this.despierto = false;
+    this.pausadaPorUsuario = false;
+
+    // si el usuario se va a otra ventana, se calla todo; al volver, sigue donde iba
+    window.addEventListener('blur', () => {
+      if (this.despierto) this.ctx.suspend();
+    });
+    window.addEventListener('focus', () => {
+      if (this.despierto && !this.pausadaPorUsuario) this.ctx.resume();
+    });
   }
 
   cargar(cargador) {
@@ -31,6 +41,7 @@ export class Audio {
   }
 
   despertar() {
+    this.despierto = true;
     if (this.ctx.state !== 'running') this.ctx.resume();
     this.fondo ??= this.reproducir('tianguis', { volumen: 0.25, loop: true });
   }
@@ -57,6 +68,7 @@ export class Audio {
   }
 
   pausarCancion(pausar) {
+    this.pausadaPorUsuario = pausar;
     if (pausar) this.ctx.suspend(); else this.ctx.resume();
   }
 

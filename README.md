@@ -165,5 +165,6 @@ Usé Claude (IA de Anthropic) durante todo el proyecto. Las decisiones de histor
 |---|---|---|---|
 | 25/11/2026 | Estructura del repo a partir de la cueva | Copiar `core/` tal cual y agregar componentes en cubos | Una primera versión con demasiado código para la etapa 1: solo pedían la estructura |
 | 01/12/2026 | Plan de la etapa 2 y código base (paso 1) | Ir paso a paso: base, postal y "Entrar", modelos, landing | La mesa que descargué (licencia Sketchfab Standard, no se puede redistribuir) y el foco ahorrador (no era de la época); los hicimos con código |
+| 01/12/2026 | Revisión contra la rúbrica | Cambiar a la historia del mixtape | Juntar objetos con contador 0/6, porque repetía la mecánica del ejemplo |
 | 01/12/2026 | Modelos y materiales | Optimizar las texturas del cassette y del walkman; cassettes opacos | Reexportar el cassette desde C4D: perdía sus etiquetas. Opté por cassettes opacos porque se perdían texturas al optimizar los archivos. |
 | 02/12/2026 | Audio | Recortar mis efectos y canciones a mp3 ligeros; el lápiz al escribir | Los .wav completos (el del tianguis pesaba 207 MB) |
